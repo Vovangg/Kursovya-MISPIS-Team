@@ -1,0 +1,121 @@
+{
+  "note": "Учебный пример. Все названия, площади и сборы вымышлены. Масса зерна дана после доработки.",
+  "fields": [
+    {
+      "field_id": 1,
+      "name": "Северное",
+      "area_ha": 10
+    },
+    {
+      "field_id": 2,
+      "name": "Западное",
+      "area_ha": 30
+    },
+    {
+      "field_id": 3,
+      "name": "Южное",
+      "area_ha": 20
+    },
+    {
+      "field_id": 4,
+      "name": "Речное",
+      "area_ha": 25
+    }
+  ],
+  "crops": [
+    {
+      "crop_id": 1,
+      "name": "Пшеница"
+    },
+    {
+      "crop_id": 2,
+      "name": "Ячмень"
+    }
+  ],
+  "harvests": [
+    {
+      "field_id": 1,
+      "year": 2023,
+      "crop_id": 1,
+      "harvested_ha": 10,
+      "mass_c": 200
+    },
+    {
+      "field_id": 2,
+      "year": 2023,
+      "crop_id": 1,
+      "harvested_ha": 30,
+      "mass_c": 900
+    },
+    {
+      "field_id": 3,
+      "year": 2023,
+      "crop_id": 2,
+      "harvested_ha": 20,
+      "mass_c": 440
+    },
+    {
+      "field_id": 4,
+      "year": 2023,
+      "crop_id": 2,
+      "harvested_ha": 25,
+      "mass_c": 600
+    },
+    {
+      "field_id": 1,
+      "year": 2024,
+      "crop_id": 2,
+      "harvested_ha": 10,
+      "mass_c": 230
+    },
+    {
+      "field_id": 2,
+      "year": 2024,
+      "crop_id": 2,
+      "harvested_ha": 30,
+      "mass_c": 750
+    },
+    {
+      "field_id": 3,
+      "year": 2024,
+      "crop_id": 1,
+      "harvested_ha": 20,
+      "mass_c": 520
+    },
+    {
+      "field_id": 4,
+      "year": 2024,
+      "crop_id": 1,
+      "harvested_ha": 25,
+      "mass_c": 740
+    },
+    {
+      "field_id": 1,
+      "year": 2025,
+      "crop_id": 1,
+      "harvested_ha": 10,
+      "mass_c": 320
+    },
+    {
+      "field_id": 2,
+      "year": 2025,
+      "crop_id": 1,
+      "harvested_ha": 30,
+      "mass_c": 840
+    },
+    {
+      "field_id": 3,
+      "year": 2025,
+      "crop_id": 2,
+      "harvested_ha": 20,
+      "mass_c": 500
+    },
+    {
+      "field_id": 4,
+      "year": 2025,
+      "crop_id": 2,
+      "harvested_ha": 24,
+      "mass_c": 600
+    }
+  ]
+}
