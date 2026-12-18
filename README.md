@@ -24,3 +24,43 @@
 ## Использование ИИ
 
 ИИ использовался при редактировании документации и тестов.
+
+## Материалы первой части
+
+[Отчёт Word](docs/report.docx) · [Описание](docs/project-description.md) · [Ментальная карта](docs/mind-map.md) · [IDEF0](docs/idef0.md) · [DFD](docs/dfd.md) · [BPMN](docs/bpmn.md) · [Модель данных](docs/data-model.md) · [API](docs/api.md) · [Матрица](docs/traceability.md) · [Проверка](docs/testing.md)
+
+Пункты 1–5 плана охватывают первый рабочий сценарий. Управление справочниками, исправление и удаление сохранённых записей, создание нового сезона и расширенные отчёты оставлены на вторую часть. Сайт отдельно не развёрнут.
+
+## Запуск в Windows
+
+Нужны Git, Python 3.12, Node.js 22.12+ и npm. Проверено на Python 3.12 и Node.js 26. SQLite входит в Python. После публикации всех частей выполните команды в PowerShell. Если работаете из готовой папки, распакуйте её, откройте терминал в корне и начните с перехода в backend.
+
+```powershell
+git clone https://github.com/Vovangg/Kursovya-MISPIS-Team.git
+cd Kursovya-MISPIS-Team
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+```
+
+Команда seed_demo один раз выводит локальные пароли для agronom и manager. Сохраните их у себя. Для смены пароля выполните в backend команду .\.venv\Scripts\python.exe manage.py changepassword agronom либо укажите manager. Пароли в Git не отправлять.
+
+Во втором терминале из корня проекта запустите клиент.
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Откройте http://127.0.0.1:5173 в браузере. Серверный маршрут для проверки доступности http://127.0.0.1:8000/api/session/. Клиент отправляет запросы через Vite. Входите через адрес интерфейса. Для остановки используйте Ctrl+C в обоих терминалах.
+
+Для Linux и macOS замените py -3.12 на python3.12, путь к интерпретатору на .venv/bin/python, Copy-Item на cp и npm.cmd на npm.
+
+В backend/.env параметр DEBUG=0 отключает отладку. Если SECRET_KEY оставлен пустым, локальный ключ создаётся в .local-key. Оба файла и база исключены из Git. Проект предназначен для локального показа с вымышленными данными.
+
+Для повторного показа без изменения существующей базы распакуйте проект в отдельный каталог и заново выполните установку с миграциями. Повторный seed_demo в старой базе не откроет закрытый сезон.
